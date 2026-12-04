@@ -9,10 +9,10 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = env('OWNER_EMAIL');
-        $password = env('OWNER_PASSWORD');
+        $email = config('merqon.owner.email');
+        $password = config('merqon.owner.password');
 
-        if (! $email || ! $password) {
+        if (!$email || !$password) {
             $this->command->error('Set OWNER_EMAIL and OWNER_PASSWORD in your environment first.');
 
             return;
@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => strtolower(trim($email))],
             [
-                'name' => env('OWNER_NAME', 'Shop Owner'),
+                'name' => config('merqon.owner.name'),
                 'password' => $password,
                 'role' => 'admin',
                 'is_active' => true,
